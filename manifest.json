@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Kelas Tajwid",
+  "short_name": "Tajwid",
+  "description": "Belajar tajwid dari kitab para ulama: arti per kata, terjemah, pembahasan matan, dan latihan",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffd23f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
