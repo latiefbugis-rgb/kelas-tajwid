@@ -34,13 +34,15 @@ function gloss(s, i) {
 }
 const terbaik = (mid, sid) => { const h = HASIL.filter(x => x.mid === mid && x.mode === 'materi' && (!sid || x.sid === sid)); return h.length ? Math.max(...h.map(persen)) : null; };
 const kartu = m => { const n = ROLE === 'peserta' ? terbaik(m.id) : null; return `<li><a href="#m-${esc(m.id)}"><div><h3>${esc(m.judul || 'Tanpa judul')}</h3><span class="soft">${esc(m.kitab)}${m.terbit ? '' : ' <b class="err">Draf</b>'}${n != null ? ` · Nilai terbaik ${n}` : ''}</span></div><div class="ar" lang="ar">${bait((m.seg?.[0]?.t || '').slice(0, 90))}</div></a></li>`; };
-const hero = () => `<section class="band"><div class="w hero">${gloss(CONTOH.seg[0], -1)}</div></section>`;
+const IKON = { kata: '<path d="M4 5h16M4 11h10M4 17h7M15 15l2.5 5 2.5-5"/>', arti: '<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zm0 0v14"/>', matan: '<path d="M7 3h11v18H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM8 8h6M8 12h6"/>', latihan: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>', peserta: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>', atur: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/>', nilai: '<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>' };
+IKON.materi = IKON.arti; const ikon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IKON[n]}</svg>`;
 
 /* ---------- masuk ---------- */
 const siapDipakai = () => window.FIREBASE_CONFIG && !/GANTI/.test(FIREBASE_CONFIG.apiKey);
-const vAwal = () => `${hero()}<div class="w"><h1>Belajar tajwid dari kitab</h1><p>Baca kitab para ulama kata demi kata, pahami matannya, lalu kerjakan latihannya.</p>
-  ${pesanMasuk ? `<p class="err">${esc(pesanMasuk)}</p>` : ''}${siapDipakai() ? (fb ? '<div class="row"><a class="b p" href="#gabung">Saya peserta</a><a class="b" href="#guru">Saya pengajar</a></div>' : '<p class="err">Sambungkan internet, lalu muat ulang halaman ini.</p>') : '<div class="box"><b>Aplikasi belum tersambung ke Firebase.</b><p style="margin:0">Ikuti "Pengaturan awal" di README.md, lalu isi config.js.</p></div>'}
-  <h2 style="margin-top:28px">Contoh materi</h2><ul class="list">${kartu({ ...CONTOH, terbit: true })}</ul></div>`;
+const vAwal = () => `<div class="w"><section class="salam"><h1>Ahlan wa sahlan</h1><p>Belajar tajwid langsung dari kitab para ulama, kata demi kata.</p>
+  ${pesanMasuk ? `<p class="err">${esc(pesanMasuk)}</p>` : ''}${siapDipakai() ? (fb ? '<div class="row"><a class="b p" href="#gabung">Saya peserta</a><a class="b" href="#guru">Saya pengajar</a></div>' : '<p class="err">Sambungkan internet, lalu muat ulang halaman ini.</p>') : '<div class="box"><b>Aplikasi belum tersambung ke Firebase.</b><p style="margin:0">Ikuti "Pengaturan awal" di README.md, lalu isi config.js.</p></div>'}</section>
+  <h2>Coba materi contoh</h2><a class="bait" href="#m-contoh" aria-label="Buka contoh materi ${esc(CONTOH.judul)}">${gloss(CONTOH.seg[0], -1)}</a>
+  <div class="kotak">${Object.entries(TAB).map(([k, n]) => `<a href="#m-contoh" data-a="contoh" data-t="${k}">${ikon(k)}${n}</a>`).join('')}</div></div>`;
 const vGabung = () => `<div class="w"><h1>Masuk sebagai peserta</h1>${pesanMasuk ? `<p class="err">${esc(pesanMasuk)}</p>` : ''}
   ${ME.pilih ? `<p>Kelas <b>${esc(ME.kelas?.nama)}</b>. Pilih nama Anda.</p>${PESERTA.length ? `<div class="row">${[...PESERTA].sort((a, b) => a.nama.localeCompare(b.nama, 'id')).map(p => `<button data-a="pilihnama" data-i="${esc(p.id)}">${esc(p.nama)}</button>`).join('')}</div>` : '<p>Belum ada nama peserta. Minta pengajar menambahkan nama Anda.</p>'}<p style="margin-top:20px"><button data-a="keluar">Ganti kode kelas</button></p>`
     : `<form data-f="kode"><label>Kode kelas<input id="kode" autocapitalize="none" autocomplete="off" required value="${esc(new URLSearchParams(location.search).get('kode') || '')}"></label><div class="row"><button class="p">Lanjut</button><a class="b" href="#awal">Kembali</a></div></form>`}</div>`;
@@ -75,7 +77,7 @@ function vPelajaran(L) {
     <div class="row"><button data-a="sunting" aria-pressed="${!!S.edit}">${S.edit ? 'Selesai menyunting' : 'Sunting isi'}</button><a class="b" href="#baru-${esc(L.id)}">Tambah halaman</a>${L.terbit ? '<button data-a="tarik">Jadikan draf</button>' : '<button class="p" data-a="terbit">Terbitkan</button>'}<button data-a="hapus">Hapus</button></div>
     <div class="row" style="margin-top:8px"><b>Untuk:</b><label class="ck"><input type="checkbox" data-k="*" ${kelas.includes('*') ? 'checked' : ''}>Semua kelas</label>${kelas.includes('*') ? '' : KELAS.map(k => `<label class="ck"><input type="checkbox" data-k="${esc(k.id)}" ${kelas.includes(k.id) ? 'checked' : ''}>${esc(k.nama)}</label>`).join('')}</div>
     ${L.terbit ? '' : '<p class="soft" style="margin:8px 0 0">Masih draf, belum terlihat peserta. Cocokkan teks, arti, contoh ayat, dan kunci jawaban dengan kitab sebelum menerbitkan.</p>'}</div>` : '';
-  return `<section class="band"><div class="w hero"><h1>${esc(L.judul || 'Tanpa judul')}</h1><p style="margin:0">${esc(L.kitab)}${L.contoh ? ' (materi contoh)' : ''}</p></div></section><div class="w">${alat}
+  return `<section><div class="w hero"><h1>${esc(L.judul || 'Tanpa judul')}</h1><p style="margin:0">${esc(L.kitab)}${L.contoh ? ' (materi contoh)' : ''}</p></div></section><div class="w">${alat}
   ${S.edit ? `<div class="two"><label>Judul<input data-p="judul" value="${esc(L.judul)}"></label><label>Kitab<input data-p="kitab" value="${esc(L.kitab)}"></label></div>` : ''}
   <div class="tabs" role="tablist">${Object.entries(TAB).map(([k, v]) => `<button role="tab" data-a="tab" data-t="${k}" aria-selected="${S.tab === k}">${v}</button>`).join('')}</div>${({ kata: tKata, arti: tArti, matan: tMatan, latihan: tLatihan })[S.tab](L)}</div>`;
 }
@@ -141,8 +143,9 @@ function gambar() {
   else if (guru() && r === 'atur') h = vAtur();
   else if (ROLE === 'peserta' && r === 'nilai') h = vNilai();
   else h = vMateri();
-  app.innerHTML = h; $('#siapa').textContent = ROLE === 'peserta' ? ME.nama : '';
-  $('nav').hidden = !tabs; if (tabs) { const on = tabs.find(t => r.startsWith(t[0]))?.[0] || 'materi'; $('nav div').innerHTML = tabs.map(([k, n]) => `<a href="#${k}" class="${k === on ? 'on' : ''}">${n}</a>`).join(''); }
+  app.innerHTML = h; document.body.classList.toggle('awal', !ROLE && r !== 'm-contoh'); $('#siapa').textContent = ROLE === 'peserta' ? ME.nama : '';
+  $('nav').hidden = !tabs; if (tabs) { const on = tabs.find(t => r.startsWith(t[0]))?.[0] || 'materi'; $('nav div').innerHTML = tabs.map(([k, n]) => `<a href="#${k}" class="${k === on ? 'on' : ''}" ${k === on ? 'aria-current="page"' : ''}>${ikon(k)}${n}</a>`).join(''); }
+  const tb = $('.tabs'), on = tb?.querySelector('[aria-selected=true]'); if (on) tb.scrollLeft = on.offsetLeft - tb.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2;
   scrollTo(0, y);
 }
 addEventListener('hashchange', gambar);
@@ -167,7 +170,7 @@ async function pindah(t) {
   try { await b.commit(); L.terbit = t; S.edit = false; toast(t ? 'Materi terbit.' : 'Materi kembali menjadi draf.'); gambar(); } catch (e) { toast(galat(e)); }
 }
 const aksi = {
-  tab(d) { S.tab = d.t; }, tutup() { S.tutup = !S.tutup; }, buka(d, b) { b.classList.toggle('buka'); return true; },
+  tab(d) { S.tab = d.t; }, contoh(d) { S.tab = d.t; return true; }, tutup() { S.tutup = !S.tutup; }, buka(d, b) { b.classList.toggle('buka'); return true; },
   sunting() { S.edit = !S.edit; S.q = null; }, terbit() { pindah(true); return true; }, tarik() { pindah(false); return true; },
   hapuscatatan() { cur.catatan = []; simpan(cur); },
   hapus() { if (!confirm(`Hapus "${cur.judul || 'materi ini'}" selamanya?`)) return true; aman(jalur(cur).delete()); location.hash = 'materi'; return true; },
@@ -225,15 +228,18 @@ document.addEventListener('submit', async e => {
 const daftar = s => s.docs.map(d => ({ ...d.data(), id: d.id }));
 const pantau = (q, fn, gagal) => lepas.push(q.onSnapshot(s => { fn(daftar(s)); segar(); }, gagal || (e => toast(galat(e)))));
 function bersih() { lepas.forEach(f => f()); lepas = []; MATERI = null; DRAF = []; KELAS = []; PESERTA = []; HASIL = []; GURU = []; cur = null; ROLE = ''; ADMIN = false; }
+let sesi = 0;
 async function masuk(u) {
+  const no = ++sesi, usang = () => no !== sesi; // bila ada proses masuk yang lebih baru, yang lama berhenti
   bersih(); U = u; ME = {};
   if (!u) return gambar();
   try {
     if (u.isAnonymous) {
-      const a = (await col('akses').doc(u.uid).get()).data(); if (!a?.kode) return gambar();
-      const k = (await col('kode').doc(a.kode).get()).data(); if (!k) { pesanMasuk = 'Kode kelas sudah diganti. Minta kode baru kepada pengajar.'; return gambar(); }
-      ME = { kode: a.kode, kid: k.kid, kelas: (await col('kelas').doc(k.kid).get()).data() };
+      const a = (await col('akses').doc(u.uid).get()).data(); if (usang()) return; if (!a?.kode) return gambar();
+      const k = (await col('kode').doc(a.kode).get()).data(); if (usang()) return; if (!k) { pesanMasuk = 'Kode kelas sudah diganti. Minta kode baru kepada pengajar.'; return gambar(); }
+      const kelas = (await col('kelas').doc(k.kid).get()).data();
       const n = a.sid && daftar(await col('peserta').where('kelas', '==', k.kid).get()).find(p => p.id === a.sid);
+      if (usang()) return; ME = { kode: a.kode, kid: k.kid, kelas };
       if (!n) { ME.pilih = true; pantau(col('peserta').where('kelas', '==', k.kid), l => { PESERTA = l; }); return gambar(); }
       Object.assign(ME, { sid: n.id, nama: n.nama }); ROLE = 'peserta';
       pantau(col('materi').where('kelas', 'array-contains-any', [k.kid, '*']), l => { MATERI = l.map(m => ({ ...m, terbit: true })); }, e => { if (e.code === 'permission-denied') { pesanMasuk = 'Akses kelas berakhir. Masukkan kode kelas yang baru.'; bersih(); ME = {}; gambar(); } else toast(galat(e)); });
@@ -241,13 +247,13 @@ async function masuk(u) {
     } else {
       if (!u.emailVerified) { ME.verif = true; return gambar(); }
       const m = (u.email || '').toLowerCase(); ADMIN = arr(window.GURU_EMAILS).includes(m);
-      if (!ADMIN) { let ok = false; try { await col('config').doc('guru').get(); ok = true; } catch (e) { if (e.code !== 'permission-denied') throw e; } if (!ok) { pesanMasuk = `${m} belum terdaftar sebagai pengajar.`; await fb.auth.signOut(); return; } }
+      if (!ADMIN) { let ok = false; try { await col('config').doc('guru').get(); ok = true; } catch (e) { if (e.code !== 'permission-denied') throw e; } if (usang()) return; if (!ok) { pesanMasuk = `${m} belum terdaftar sebagai pengajar.`; await fb.auth.signOut(); return; } }
       pesanMasuk = ''; ROLE = 'guru'; if (['guru', 'awal', 'gabung'].includes(rute())) location.hash = 'materi';
       pantau(col('materi'), l => { MATERI = l.map(x => ({ ...x, terbit: true })); }); pantau(col('draf'), l => { DRAF = l.map(x => ({ ...x, terbit: false })); });
       pantau(col('kelas'), l => { KELAS = l.sort((a, b) => a.t - b.t); }); pantau(col('peserta'), l => { PESERTA = l; }); pantau(col('hasil'), l => { HASIL = l; });
       if (ADMIN) lepas.push(col('config').doc('guru').onSnapshot(s => { GURU = arr(s.data()?.emails); segar(); }, () => { }));
     }
-  } catch (e) { pesanMasuk = galat(e); bersih(); ME = {}; }
+  } catch (e) { if (usang()) return; pesanMasuk = galat(e); bersih(); ME = {}; }
   gambar();
 }
 if (siapDipakai() && window.firebase) {

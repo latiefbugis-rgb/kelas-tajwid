@@ -42,4 +42,4 @@ Email pengajar utama: `thahirlatief92@gmail.com`. Bila diganti, ubah di `config.
 | `firestore.rules` | aturan keamanan data |
 | `sw.js`, `manifest.json` | pemasangan di HP dan pemakaian offline |
 
-Huruf Arab: Amiri (lisensi di `LICENSE-font.txt`).
+Huruf Arab: Amiri (`LICENSE-font.txt`). Huruf Latin: Outfit (`LICENSE-font-outfit.txt`). Gambar latar `latar.jpg` dan ikon dibuat khusus untuk aplikasi ini.
