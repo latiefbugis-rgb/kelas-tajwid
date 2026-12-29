@@ -1,6 +1,6 @@
 # Kelas Tajwid
 
-Aplikasi belajar tajwid dari kitab para ulama: arti per kata, arti keseluruhan, pembahasan matan dan kaidah, serta latihan. Bisa dipasang di HP seperti aplikasi biasa.
+Aplikasi belajar tajwid dari kitab para ulama: bacaan seperti buku, bait matan dengan arti per kata, arti bait, dan penjelasan dari beberapa kitab, serta latihan. Bisa dipasang di HP seperti aplikasi biasa.
 
 Aplikasi ini halaman web di **GitHub Pages** dengan data di **Firebase** milik Anda (paket gratis Spark). Aplikasinya **tidak memakai AI, tidak perlu API key, dan peserta tidak perlu akun apa pun**.
 
@@ -24,12 +24,12 @@ Email pengajar utama: `thahirlatief92@gmail.com`. Bila diganti, ubah di `config.
 
 **Pengajar**
 1. **Atur**: tambah kelas dan kode kelasnya. **Peserta**: tambah nama peserta.
-2. **Materi → Tambah materi**: salin perintah → tempel di aplikasi AI pilihan Anda bersama foto atau PDF kitab → salin jawabannya kembali ke aplikasi. Materi juga bisa diketik sendiri tanpa AI.
-3. Periksa draf, sunting bila perlu, pilih kelasnya, lalu **Terbitkan**.
+2. **Materi** terbagi per matan (Tuhfatul Athfal, Muqaddimah Jazariyah, dan lainnya yang Anda tambahkan). Buka salah satunya → **Tambah bab**: salin perintah → tempel di aplikasi AI pilihan Anda bersama foto atau PDF → salin jawabannya kembali ke aplikasi. Isi buku juga bisa ditempel atau diketik sendiri tanpa AI.
+3. Isi bab berupa bacaan berbahasa Indonesia. Di tempat bait dibahas, tampil bait, arti per kata, arti bait, dan penjelasannya. **Penjelasan kitab** menambah penjelasan dari kitab lain dan menggabungkannya. Setelah diperiksa, pilih kelasnya lalu **Terbitkan**.
 4. **Atur → Undang lewat WhatsApp**.
 5. **Peserta**: lihat nilai, soal yang perlu diulang, dan jawaban uraian.
 
-**Peserta**: buka tautan → kode kelas → pilih nama → baca materi dan kerjakan latihan → **Kirim hasil ke pengajar**.
+**Peserta**: buka tautan → kode kelas → pilih nama → baca bab dan kerjakan latihan → **Kirim hasil ke pengajar**.
 
 ## Isi berkas
 

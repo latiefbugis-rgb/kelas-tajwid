@@ -1,6 +1,6 @@
 // Service worker: aplikasi bisa dipasang di HP dan tetap terbuka saat offline.
 // Alamat github.io dipakai bersama aplikasi lain, jadi hanya simpanan berawalan 'tajwid-' yang dibersihkan.
-const CACHE = 'tajwid-v2';
+const CACHE = 'tajwid-v3';
 const FILES = ['./', './index.html', './app.js', './format.js', './contoh.js', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './amiri-400.woff2', './amiri-700.woff2', './outfit.woff2', './latar.jpg'];
 const SDK = 'https://www.gstatic.com/firebasejs/';
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

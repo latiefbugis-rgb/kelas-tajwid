@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Kelas Tajwid",
   "short_name": "Tajwid",
-  "description": "Belajar tajwid dari kitab para ulama: arti per kata, terjemah, pembahasan matan, dan latihan",
+  "description": "Belajar tajwid dari kitab para ulama: bacaan, bait matan, penjelasan, dan latihan",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
