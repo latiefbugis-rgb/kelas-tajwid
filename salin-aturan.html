@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Salin aturan Firebase</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:auto;padding:20px}button{font:700 18px system-ui,sans-serif;width:100%;min-height:56px;border:0;border-radius:10px;background:#b3121d;color:#fff}textarea{width:100%;height:240px;font:13px monospace;margin-top:14px}</style></head><body>
+<h1>Salin aturan Firebase</h1><button id="b" disabled>Memuat aturan…</button><p id="m" role="status"></p>
+<ol><li>Ketuk tombol di atas.</li><li>Buka <a href="https://console.firebase.google.com/project/kelas-tajwid-f2253/firestore/rules" target="_blank" rel="noopener">halaman Rules</a>.</li><li>Hapus semua isinya, tempel, lalu ketuk <b>Publish</b>.</li></ol>
+<textarea id="t" readonly aria-label="Isi aturan"></textarea>
+<script>
+const b=document.getElementById('b'),t=document.getElementById('t'),m=document.getElementById('m');
+fetch('firestore.rules',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(x=>{t.value=x;b.disabled=false;b.textContent='Salin aturan'}).catch(()=>{b.textContent='Gagal memuat. Muat ulang halaman.'});
+b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(t.value)}catch{t.focus();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}m.textContent=ok?'Tersalin. Lanjut ke langkah 2.':'Tidak bisa menyalin otomatis. Tekan lama kotak di bawah, pilih semua, lalu salin.'};
+</script></body></html>
